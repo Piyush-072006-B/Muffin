@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>for my muffin ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@700&family=Nunito:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fcefd9;--paper:#fffaf1;--blush:#f4b6bd;--peach:#f58a5f;--brown:#4f3d3c;--lav:#cbbbe4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--cream);color:var(--brown);font-family:Nunito,sans-serif;overflow-x:hidden;display:grid;place-items:center;padding:28px 18px}
+/* soft corner blobs */
+body::before,body::after{content:"";position:fixed;width:42vmin;height:42vmin;border-radius:50%;z-index:-1}
+body::before{top:-18vmin;right:-14vmin;background:var(--lav)}
+body::after{bottom:-20vmin;left:-16vmin;background:var(--peach);opacity:.85}
+
+.screen{width:100%;max-width:960px;text-align:center}
+[hidden]{display:none!important}
+h1{font:700 clamp(2.1rem,6.5vw,3.7rem)/1.25 Gaegu,cursive;overflow-wrap:break-word}
+.cat{width:min(220px,55vw);display:block;margin:0 auto 8px}
+.tail{transform-origin:150px 140px;animation:wag 2.4s ease-in-out infinite}
+.blink{transform-origin:90px 76px;animation:blink 5s infinite}
+
+.muffin{border:0;background:none;cursor:pointer;width:min(190px,52vw);margin-top:14px;animation:bob 2.6s ease-in-out infinite;border-radius:30px;-webkit-tap-highlight-color:transparent}
+.muffin>*{width:100%;display:block;transition:transform .3s}
+.muffin:hover>*,.muffin:focus-visible>*{transform:scale(1.1) rotate(-7deg)}
+.muffin:focus-visible{outline:3px dashed var(--peach)}
+.muffin.pop{animation:pop .7s forwards}
+.hint{font:700 1.35rem Gaegu,cursive;margin-top:8px}
+
+@media(min-width:760px){
+  #home{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:30px}
+  .cat{width:250px}
+}
+
+/* floating hearts, stars and paws */
+.float{position:fixed;pointer-events:none;color:var(--blush);font-size:1.5rem;animation:drift 4s ease-in-out infinite;z-index:-1}
+
+#secret{max-width:620px;animation:unfold .8s cubic-bezier(.2,.9,.3,1.2) both}
+.card{position:relative;background:var(--paper);border-radius:28px;padding:44px clamp(22px,6vw,52px) 30px;box-shadow:0 18px 45px #4f3d3c26;text-align:left}
+.card::before{content:"";position:absolute;inset:12px;border:2px dashed var(--blush);border-radius:20px;pointer-events:none}
+#letter{font:500 clamp(1.5rem,5vw,1.8rem)/1.45 Caveat,cursive;white-space:pre-wrap;overflow-wrap:anywhere}
+.sign{margin-top:28px;text-align:center;font-size:.95rem}
+.deco{position:absolute;font-size:2rem;color:var(--peach)}
+
+@keyframes bob{50%{translate:0 -12px}}
+@keyframes wag{50%{transform:rotate(12deg)}}
+@keyframes blink{96%{transform:scaleY(.1)}}
+@keyframes drift{50%{transform:translateY(-16px) rotate(14deg)}}
+@keyframes pop{35%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(0) rotate(-30deg);opacity:0}}
+@keyframes unfold{from{opacity:0;transform:scale(.6) rotateX(60deg)}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+
+<main id="home" class="screen">
+  <h1>im ssoooo sorry for creating a website please foegive me my muffffinnnn</h1>
+
+  <div>
+    <!-- Sorry cat -->
+    <svg class="cat" viewBox="0 0 200 170" role="img" aria-label="a sorry little cat">
+      <path class="tail" d="M140 145q50 5 35-55" fill="none" stroke="#4f3d3c" stroke-width="14" stroke-linecap="round"/>
+      <ellipse cx="100" cy="128" rx="50" ry="36" fill="#4f3d3c"/>
+      <path d="M50 70L48 15l38 28zM150 70l2-55-38 28z" fill="#4f3d3c"/>
+      <path d="M57 45l-1-18 15 13zM143 45l1-18-15 13z" fill="#f58a5f"/>
+      <ellipse cx="100" cy="78" rx="56" ry="47" fill="#4f3d3c"/>
+      <g class="blink" fill="#fff"><circle cx="78" cy="76" r="13"/><circle cx="122" cy="76" r="13"/><g fill="#2b1f1f"><circle cx="79" cy="78" r="9"/><circle cx="121" cy="78" r="9"/></g><circle cx="83" cy="73" r="3.5"/><circle cx="125" cy="73" r="3.5"/></g>
+      <path d="M95 93h10l-5 6zM100 99q-5 8-11 2M100 99q5 8 11 2" fill="#f4b6bd" stroke="#f4b6bd" stroke-width="2"/>
+      <g fill="#f4b6bd" opacity=".7"><circle cx="62" cy="95" r="7"/><circle cx="138" cy="95" r="7"/></g>
+      <g fill="#6b5452"><ellipse cx="80" cy="158" rx="15" ry="10"/><ellipse cx="120" cy="158" rx="15" ry="10"/></g>
+    </svg>
+
+    <button class="muffin" id="muffin" aria-label="Click the muffin to open your letter">
+      <!-- MUFFIN IMAGE: to use your own, replace the whole <svg>...</svg> below with
+           <img src="muffin.png" alt=""> and keep muffin.png next to this file. -->
+      <svg viewBox="0 0 160 150">
+        <path d="M32 78h96l-13 62q-2 8-10 8H55q-8 0-10-8z" fill="#f4b6bd"/>
+        <path d="M52 82l8 62M80 82v64M108 82l-8 62" stroke="#e58f9b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M25 85C2 80 8 48 33 47 33 22 60 12 76 22c18-18 51-5 51 23 30 1 35 36 9 41q-12 9-28 0-14 10-28 0-14 10-28 0-14 9-27-1z" fill="#d99659"/>
+        <path d="M42 45q10-20 30-15" fill="none" stroke="#efbd85" stroke-width="7" stroke-linecap="round"/>
+        <g fill="#6b4337"><circle cx="58" cy="43" r="4"/><circle cx="98" cy="35" r="5"/><circle cx="118" cy="60" r="4"/><circle cx="36" cy="66" r="4"/></g>
+        <path d="M80 22C58 7 70-5 80 6c10-11 22 1 0 16z" fill="#e8677a"/>
+        <g fill="none" stroke="#4f3d3c" stroke-width="3.5" stroke-linecap="round"><path d="M57 64q6-7 12 0M91 64q6-7 12 0M72 70q8 9 16 0"/></g>
+        <g fill="#f08c8c" opacity=".7"><circle cx="52" cy="73" r="6"/><circle cx="108" cy="73" r="6"/></g>
+      </svg>
+    </button>
+    <p class="hint">pssst... click the muffin ♡</p>
+  </div>
+</main>
+
+<section id="secret" class="screen" hidden tabindex="-1" aria-label="Your letter">
+  <article class="card">
+    <span class="deco" style="top:-18px;left:12px">✿</span>
+    <span class="deco" style="top:-20px;right:22px">🐾</span>
+    <span class="deco" style="bottom:-16px;right:10px">♥</span>
+    <div id="letter"></div>
+    <p class="sign">Made with love ♡</p>
+  </article>
+</section>
+
+<script>
+/* ✏️ EDIT YOUR LETTER HERE ✏️
+   Type between the two backticks ( ` ).
+   Press Enter for new lines. Leave an empty line for a new paragraph. */
+const letterContent = `Okay so todayy at 29thNov timing is aroud 10pm ohh shit got ur text now wait i will finish later,
+i started writing this,u Know that im not using any Ai or anything cuz the amount of mistakes im gonna do in this are only recognisable by U my cutieeeeee,
+i know this year has been so Tuff on u something so unexpected happened, which u never even expectd i cannot even imagine the hell fire U have walked to start trusting a boy again,but i can't do anthing abt it idk why I'm even mentioning it,i havee been with u since NOV intitially I was talking to U cuz i understand somthings about ur crazy mind because i have been through the same overthinking bullshit,
+I just wanted to not anyone else suffer in silence and loneliness that i have suffer through,  i made the decision on 17NOV in afternoon when u texted me(cuz u were so sad that say u needed someone to talk to), at that very moment i was like ,im gonna do whatever in my power to help u,
+
+
+Helping u ,listening to u , talking to u daily somehow made me realise how awesome u are how caring u are, i was like im not gonna mess our friendship no matter what in starting of dec but all this started on that movie thing , the moment u mentioned u are going on date my whole mind got fucked i was like No No No no no no i just cant let u go it was getting way to real, what if she like het , what if she stop talking to me, all that overthinking came back and thats when i realise i like U but i suppressed those emotion for U cuz i knew u are not ready for relationship so soon but u also cant lose me 
+As a friend, then who would u talk abt ur crazy thoughts and overthinking 
+BUT the moment u reciprocated on Dec25 exact 12:00 somehow u msg at that exact time and i was like Fuckkkkkk , "i like her it all clear" i cant betray Ur trust by pretending a fake friend, and that was it, i confessed.
+
+
+ I Likeeeeee U so much now more then ever ,
+Who knows i might soon fall in love too DON'T KNOW YET!
+
+
+ I know u think talking abt nigam, now makes u think it hurt me but it doest( yeah sometimes i wishh u should block him but that would be selfish of me to put my feeling what i want first, instead of focusing on ur problem of unable to detach him cuz ultimately it was a 6 year relationship and i understand, It isnt Ur fault) 
+
+U are the best thing that could have ever happened to me, I like the way u sleep , like the way U say whatev, i like the way u say "mai bohut kharab hu", i like ur "whatev", ur "omg" even i have stated to use omg now , 
+
+I just want one think if u ever feel like this is tooo much , this isnt working or whatev i should be the first person to know that, don't thing i might not be able to handle that, I CAN, as long as its anything thats hurting U i wanna know cuz i care a bit too much and 
+I KNOW THIS ALL IS TOO MUCH , TOO CHEESY, TOO EARLY, TOO DESPO, MAYBE I AM BUT I dont care Cuz im just don't know
+What its like to ignore text to get attention,
+I cant have multiple talking stage,
+I cant be manipulative,
+I am simple , dumb and i hope u accept me as the way i am. I can work on things u dont like about me to change but i cant completey abandon what I am, but if if affect u in any way i will change, As long as its ONLY FOR UUUUUUUUUU! 
+
+Yashita 
+I don't know what the next 365 days have written for us, but if I could choose one person to make memories with, share my silence with, and find comfort in, I would still choose U my muffffinnn!!!!!!!❤️
+
+HAPPY NEW YEAR !!!!!!!!!!`;
+
+/* 🎵 SONG: put song.mp3 next to this file.
+   Pick which part loops (in seconds). */
+const SONG_START = 0;
+const SONG_END = 12;
+
+/* ---- no need to edit below ---- */
+const song = new Audio("song.mp3");
+song.loop = true;
+song.volume = 0.5; // not adjustable on iPhone
+song.addEventListener("timeupdate", () => {
+  if (song.currentTime >= SONG_END || song.currentTime < SONG_START - 0.5)
+    song.currentTime = SONG_START;
+});
+const $ = id => document.getElementById(id);
+$("letter").textContent = letterContent.trim();
+
+function sprinkle(symbol, x, y) {
+  const s = document.createElement("span");
+  s.className = "float";
+  s.textContent = symbol;
+  s.style.left = x + "px";
+  s.style.top = y + "px";
+  s.setAttribute("aria-hidden", "true");
+  document.body.appendChild(s);
+  return s;
+}
+
+[["♥",.07,.12],["✦",.82,.2],["🐾",.05,.55],["♡",.88,.62],["✧",.45,.04],["♥",.72,.92]]
+  .forEach(([c,x,y], i) => sprinkle(c, x * innerWidth, y * innerHeight).style.animationDelay = -i + "s");
+
+$("muffin").addEventListener("click", function () {
+  this.disabled = true;
+  // phones only allow sound after a tap, so it starts here
+  song.currentTime = SONG_START;
+  song.play().catch(() => {});
+  this.classList.add("pop");
+  const r = this.getBoundingClientRect();
+  for (let i = 0; i < 18; i++) {
+    const h = sprinkle(i % 3 ? "♥" : "🐾", r.left + r.width / 2 - 10, r.top + r.height / 2);
+    const a = i / 18 * Math.PI * 2;
+    h.style.setProperty("--x", Math.cos(a) * 140 + "px");
+    h.style.setProperty("--y", Math.sin(a) * 140 + "px");
+    h.style.zIndex = 5;
+    h.style.animation = "burst .9s ease-out forwards";
+    setTimeout(() => h.remove(), 900);
+  }
+  // open the letter; it stays open until the page is refreshed
+  setTimeout(() => {
+    $("home").hidden = true;
+    $("secret").hidden = false;
+    scrollTo(0, 0);
+    $("secret").focus({ preventScroll: true });
+  }, 700);
+});
+</script>
+</body>
+</html>
